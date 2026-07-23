@@ -1,0 +1,331 @@
+{
+  "customers": [
+    {
+      "id": "logesh-industries",
+      "name": "Logesh Industries",
+      "industry": "Manufacturing",
+      "product": {
+        "name": "Red Hat Virtualization",
+        "version": "RHV 4.4 SP1",
+        "lifecyclePhase": "Extended Life Phase",
+        "subscription": "Premium Subscription",
+        "customerSince": 2021,
+        "supportEndDate": "2023-06-30",
+        "extendedLifeEndDate": "2026-06-30"
+      },
+      "infrastructure": {
+        "clusters": 12,
+        "hypervisors": 45,
+        "virtualMachines": 320,
+        "regions": ["US East", "US West", "EMEA"]
+      },
+      "migration": {
+        "status": "not_started",
+        "progress": 0,
+        "recommendedPlatform": "OpenShift Virtualization",
+        "migrationTool": "Migration Toolkit for Virtualization (MTV)",
+        "declined": false,
+        "surveyCompleted": true
+      },
+      "support": {
+        "services": [
+          {
+            "name": "Premium 24×7 Support Cases",
+            "status": "supported",
+            "description": "Severity 1–4 cases accepted under extended life terms"
+          },
+          {
+            "name": "Technical Account Manager",
+            "status": "supported",
+            "description": "Dedicated TAM engagement continues through migration planning"
+          },
+          {
+            "name": "Security Errata (Critical/Important)",
+            "status": "limited",
+            "description": "Critical and important CVEs only — no proactive hardening"
+          },
+          {
+            "name": "New Feature Development",
+            "status": "unsupported",
+            "description": "No new capabilities or enhancements for RHV 4.4"
+          },
+          {
+            "name": "Non-Security Bug Fixes",
+            "status": "unsupported",
+            "description": "Defect resolution limited to security-impacting issues"
+          },
+          {
+            "name": "New RHV Deployments",
+            "status": "unsupported",
+            "description": "Greenfield RHV installations are no longer permitted"
+          },
+          {
+            "name": "In-Place RHV Upgrades",
+            "status": "unsupported",
+            "description": "Version upgrades within RHV are no longer available"
+          },
+          {
+            "name": "Knowledge Base & Documentation",
+            "status": "supported",
+            "description": "Existing RHV 4.4 documentation and KB articles remain accessible"
+          }
+        ]
+      },
+      "nextActions": [
+        {
+          "id": "1",
+          "title": "Schedule MTV discovery workshop",
+          "description": "Work with your TAM to inventory workloads and assess OpenShift Virtualization readiness across all 12 clusters.",
+          "priority": "high"
+        },
+        {
+          "id": "2",
+          "title": "Complete migration readiness assessment",
+          "description": "Validate storage, networking, and workload compatibility using the MTV pre-migration checklist.",
+          "priority": "high"
+        },
+        {
+          "id": "3",
+          "title": "Identify pilot workload candidates",
+          "description": "Select 5–10 low-risk VMs from US East region for initial MTV migration validation.",
+          "priority": "medium"
+        },
+        {
+          "id": "4",
+          "title": "Review OpenShift Virtualization sizing guide",
+          "description": "Confirm target cluster capacity for 320 VMs across three geographic regions.",
+          "priority": "medium"
+        },
+        {
+          "id": "5",
+          "title": "Establish migration runbook",
+          "description": "Document rollback procedures, maintenance windows, and stakeholder communication plan.",
+          "priority": "low"
+        }
+      ],
+      "team": [
+        {
+          "name": "Sarah Chen",
+          "role": "Technical Account Manager",
+          "email": "sarah.chen@redhat.com",
+          "initials": "SC",
+          "primary": true
+        },
+        {
+          "name": "David Okonkwo",
+          "role": "Solutions Architect — Virtualization",
+          "email": "david.okonkwo@redhat.com",
+          "initials": "DO"
+        },
+        {
+          "name": "Priya Sharma",
+          "role": "Migration Specialist",
+          "email": "priya.sharma@redhat.com",
+          "initials": "PS"
+        }
+      ],
+      "lifecycleTimeline": [
+        {
+          "date": "2020-11-01",
+          "label": "RHV 4.4 General Availability",
+          "description": "RHV 4.4 released with enhanced performance and security features.",
+          "status": "completed"
+        },
+        {
+          "date": "2021-03-15",
+          "label": "Logesh Industries Onboarding",
+          "description": "Premium subscription activated; 12-cluster RHV deployment commissioned.",
+          "status": "completed"
+        },
+        {
+          "date": "2023-06-30",
+          "label": "Full Support Ends",
+          "description": "Standard maintenance, bug fixes, and feature updates discontinued for RHV.",
+          "status": "completed"
+        },
+        {
+          "date": "2024-01-01",
+          "label": "Extended Life Phase Begins",
+          "description": "Limited security errata and premium support cases continue under extended life terms.",
+          "status": "current"
+        },
+        {
+          "date": "2026-06-30",
+          "label": "Extended Life Support Ends",
+          "description": "All RHV 4.4 support ceases. Environment must be migrated or decommissioned.",
+          "status": "upcoming"
+        },
+        {
+          "date": "2026-09-30",
+          "label": "Migration Target Date",
+          "description": "Recommended completion of OpenShift Virtualization migration for Logesh Industries.",
+          "status": "upcoming"
+        }
+      ]
+    },
+    {
+      "id": "technova-solutions",
+      "name": "TechNova Solutions",
+      "industry": "Financial Services",
+      "product": {
+        "name": "Red Hat Virtualization",
+        "version": "RHV 4.3",
+        "lifecyclePhase": "Extended Life Phase",
+        "subscription": "Premium Subscription",
+        "customerSince": 2019,
+        "supportEndDate": "2023-06-30",
+        "extendedLifeEndDate": "2026-06-30"
+      },
+      "infrastructure": {
+        "clusters": 8,
+        "hypervisors": 22,
+        "virtualMachines": 145,
+        "regions": ["US East", "APAC"]
+      },
+      "migration": {
+        "status": "declined",
+        "progress": 0,
+        "recommendedPlatform": "OpenShift Virtualization",
+        "migrationTool": "Migration Toolkit for Virtualization (MTV)",
+        "declined": true,
+        "declineReason": "Budget Constraints",
+        "surveyCompleted": false
+      },
+      "support": {
+        "services": [
+          {
+            "name": "Premium 24×7 Support Cases",
+            "status": "supported",
+            "description": "Severity 1–4 cases accepted under extended life terms"
+          },
+          {
+            "name": "Technical Account Manager",
+            "status": "supported",
+            "description": "TAM continues engagement with focus on risk mitigation"
+          },
+          {
+            "name": "Security Errata (Critical/Important)",
+            "status": "limited",
+            "description": "Critical and important CVEs only — no proactive hardening"
+          },
+          {
+            "name": "New Feature Development",
+            "status": "unsupported",
+            "description": "No new capabilities or enhancements for RHV 4.3"
+          },
+          {
+            "name": "Non-Security Bug Fixes",
+            "status": "unsupported",
+            "description": "Defect resolution limited to security-impacting issues"
+          },
+          {
+            "name": "New RHV Deployments",
+            "status": "unsupported",
+            "description": "Greenfield RHV installations are no longer permitted"
+          },
+          {
+            "name": "In-Place RHV Upgrades",
+            "status": "unsupported",
+            "description": "Version upgrades within RHV are no longer available"
+          },
+          {
+            "name": "Migration Planning Services",
+            "status": "limited",
+            "description": "Advisory sessions available; full migration engagement on hold pending budget approval"
+          }
+        ]
+      },
+      "nextActions": [
+        {
+          "id": "1",
+          "title": "Complete migration intent survey",
+          "description": "Required survey not yet submitted. Results inform support prioritization and account planning.",
+          "priority": "high"
+        },
+        {
+          "id": "2",
+          "title": "Review extended life risk assessment",
+          "description": "Understand operational risks of remaining on RHV 4.3 beyond the June 2026 support end date.",
+          "priority": "high"
+        },
+        {
+          "id": "3",
+          "title": "Schedule budget planning session with TAM",
+          "description": "Michael Torres can present phased migration options aligned to FY2027 budget cycles.",
+          "priority": "medium"
+        },
+        {
+          "id": "4",
+          "title": "Document business continuity plan",
+          "description": "Formalize contingency procedures for RHV environment with no active migration path.",
+          "priority": "medium"
+        },
+        {
+          "id": "5",
+          "title": "Re-evaluate migration timeline",
+          "description": "Quarterly check-in to reassess budget availability and migration readiness.",
+          "priority": "low"
+        }
+      ],
+      "team": [
+        {
+          "name": "Michael Torres",
+          "role": "Technical Account Manager",
+          "email": "michael.torres@redhat.com",
+          "initials": "MT",
+          "primary": true
+        },
+        {
+          "name": "Lisa Park",
+          "role": "Account Executive",
+          "email": "lisa.park@redhat.com",
+          "initials": "LP"
+        },
+        {
+          "name": "James Whitfield",
+          "role": "Customer Success Manager",
+          "email": "james.whitfield@redhat.com",
+          "initials": "JW"
+        }
+      ],
+      "lifecycleTimeline": [
+        {
+          "date": "2019-08-01",
+          "label": "TechNova Solutions Onboarding",
+          "description": "Premium subscription activated; 8-cluster RHV 4.3 deployment for trading platforms.",
+          "status": "completed"
+        },
+        {
+          "date": "2020-05-15",
+          "label": "RHV 4.4 General Availability",
+          "description": "Upgrade path available — TechNova deferred upgrade due to change freeze policy.",
+          "status": "completed"
+        },
+        {
+          "date": "2023-06-30",
+          "label": "Full Support Ends",
+          "description": "Standard maintenance, bug fixes, and feature updates discontinued for RHV.",
+          "status": "completed"
+        },
+        {
+          "date": "2024-01-01",
+          "label": "Extended Life Phase Begins",
+          "description": "Limited security errata and premium support cases continue under extended life terms.",
+          "status": "current"
+        },
+        {
+          "date": "2025-11-15",
+          "label": "Migration Declined",
+          "description": "Customer declined migration engagement citing budget constraints for FY2026.",
+          "status": "completed"
+        },
+        {
+          "date": "2026-06-30",
+          "label": "Extended Life Support Ends",
+          "description": "All RHV 4.3 support ceases. Environment must be migrated or decommissioned.",
+          "status": "upcoming"
+        }
+      ]
+    }
+  ]
+}
