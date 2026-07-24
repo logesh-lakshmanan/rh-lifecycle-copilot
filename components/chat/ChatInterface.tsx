@@ -12,7 +12,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { chatSuggestions, sampleChatMessages } from "@/data/mock";
+import { sampleChatMessages } from "@/data/mock";
 import type { ChatMessage } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -36,7 +36,11 @@ function pickResponse(input: string): string {
   return cannedResponses.default;
 }
 
-export function ChatInterface() {
+interface ChatInterfaceProps {
+  suggestions?: string[];
+}
+
+export function ChatInterface({ suggestions = [] }: ChatInterfaceProps) {
   const [messages, setMessages] = useState<ChatMessage[]>(sampleChatMessages);
   const [input, setInput] = useState("");
 
@@ -141,20 +145,28 @@ export function ChatInterface() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Suggestions</CardTitle>
-          <CardDescription>Try a sample prompt</CardDescription>
+          <CardTitle className="text-base">Suggested prompts</CardTitle>
+          <CardDescription>
+            From product AI context notes
+          </CardDescription>
         </CardHeader>
         <CardContent className="space-y-2">
-          {chatSuggestions.map((suggestion) => (
-            <button
-              key={suggestion}
-              type="button"
-              onClick={() => sendMessage(suggestion)}
-              className="w-full rounded-lg border p-3 text-left text-sm transition-colors hover:bg-muted/50"
-            >
-              {suggestion}
-            </button>
-          ))}
+          {suggestions.length > 0 ? (
+            suggestions.map((suggestion) => (
+              <button
+                key={suggestion}
+                type="button"
+                onClick={() => sendMessage(suggestion)}
+                className="w-full rounded-lg border p-3 text-left text-sm transition-colors hover:bg-muted/50"
+              >
+                {suggestion}
+              </button>
+            ))
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              No suggested prompts available for this product.
+            </p>
+          )}
         </CardContent>
       </Card>
     </div>
