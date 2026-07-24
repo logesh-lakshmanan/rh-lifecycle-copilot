@@ -19,3 +19,5 @@ export type {
 } from "./products/rhv";
 
 export { getProductKnowledge } from "./engine/product-knowledge";
+export { availableProducts } from "./engine/products";
+export type { ProductOption } from "./engine/products";
