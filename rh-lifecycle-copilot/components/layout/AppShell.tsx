@@ -14,7 +14,7 @@ export function AppShell({ children }: AppShellProps) {
       <div className="flex min-w-0 flex-1 flex-col">
         <Header />
         <main className="flex-1 overflow-y-auto">
-          <div className="mx-auto w-full max-w-7xl p-4 md:p-6 lg:p-8">
+          <div className="mx-auto w-full max-w-[1400px] p-4 md:p-6 lg:p-8">
             {children}
           </div>
         </main>

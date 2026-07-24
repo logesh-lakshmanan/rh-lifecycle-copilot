@@ -5,6 +5,7 @@ export default function SettingsPage() {
   return (
     <>
       <PageHeader
+        eyebrow="Administration"
         title="Settings"
         description="Configure organization preferences and notification defaults"
       />

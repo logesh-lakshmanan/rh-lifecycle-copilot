@@ -53,26 +53,36 @@ export function ReportsDashboard() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {reportSummaries.map((item) => (
-          <Card key={item.id}>
+        {reportSummaries.map((item, index) => (
+          <Card
+            key={item.id}
+            className="copilot-enter transition-shadow hover:shadow-md"
+            style={{ animationDelay: `${index * 50}ms` }}
+          >
             <CardHeader className="pb-2">
-              <CardDescription>{item.title}</CardDescription>
-              <CardTitle className="text-3xl">{item.value}</CardTitle>
+              <CardDescription className="text-xs font-medium uppercase tracking-wide">
+                {item.title}
+              </CardDescription>
+              <CardTitle className="text-3xl tabular-nums tracking-tight">
+                {item.value}
+              </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-xs text-muted-foreground">{item.description}</p>
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                {item.description}
+              </p>
             </CardContent>
           </Card>
         ))}
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">Lifecycle phase distribution</CardTitle>
+        <Card className="copilot-enter overflow-hidden">
+          <CardHeader className="border-b bg-muted/20">
+            <CardTitle>Lifecycle phase distribution</CardTitle>
             <CardDescription>Products by support phase</CardDescription>
           </CardHeader>
-          <CardContent className="h-72">
+          <CardContent className="h-72 pt-5">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie
@@ -81,8 +91,9 @@ export function ReportsDashboard() {
                   nameKey="name"
                   cx="50%"
                   cy="50%"
+                  innerRadius={48}
                   outerRadius={90}
-                  label
+                  paddingAngle={2}
                 >
                   {phaseDistribution.map((entry, index) => (
                     <Cell
@@ -98,40 +109,64 @@ export function ReportsDashboard() {
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">Risk trend</CardTitle>
-            <CardDescription>Critical / high / medium over time</CardDescription>
+        <Card className="copilot-enter overflow-hidden">
+          <CardHeader className="border-b bg-muted/20">
+            <CardTitle>Risk trend</CardTitle>
+            <CardDescription>
+              Critical / high / medium over time
+            </CardDescription>
           </CardHeader>
-          <CardContent className="h-72">
+          <CardContent className="h-72 pt-5">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={monthlyRiskTrend}>
                 <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
-                <XAxis dataKey="month" />
-                <YAxis allowDecimals={false} />
+                <XAxis dataKey="month" fontSize={11} />
+                <YAxis allowDecimals={false} fontSize={11} />
                 <Tooltip />
                 <Legend />
-                <Line type="monotone" dataKey="critical" stroke="#dc2626" strokeWidth={2} />
-                <Line type="monotone" dataKey="high" stroke="#d97706" strokeWidth={2} />
-                <Line type="monotone" dataKey="medium" stroke="#64748b" strokeWidth={2} />
+                <Line
+                  type="monotone"
+                  dataKey="critical"
+                  stroke="#dc2626"
+                  strokeWidth={2}
+                  dot={false}
+                />
+                <Line
+                  type="monotone"
+                  dataKey="high"
+                  stroke="#d97706"
+                  strokeWidth={2}
+                  dot={false}
+                />
+                <Line
+                  type="monotone"
+                  dataKey="medium"
+                  stroke="#64748b"
+                  strokeWidth={2}
+                  dot={false}
+                />
               </LineChart>
             </ResponsiveContainer>
           </CardContent>
         </Card>
 
-        <Card className="lg:col-span-2">
-          <CardHeader>
-            <CardTitle className="text-base">Products by category</CardTitle>
+        <Card className="copilot-enter overflow-hidden lg:col-span-2">
+          <CardHeader className="border-b bg-muted/20">
+            <CardTitle>Products by category</CardTitle>
             <CardDescription>Portfolio composition</CardDescription>
           </CardHeader>
-          <CardContent className="h-80">
+          <CardContent className="h-80 pt-5">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={categoryBreakdown}>
                 <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
-                <XAxis dataKey="category" />
-                <YAxis allowDecimals={false} />
+                <XAxis dataKey="category" fontSize={11} />
+                <YAxis allowDecimals={false} fontSize={11} />
                 <Tooltip />
-                <Bar dataKey="count" fill="#e11d48" radius={[6, 6, 0, 0]} />
+                <Bar
+                  dataKey="count"
+                  fill="var(--primary)"
+                  radius={[6, 6, 0, 0]}
+                />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>

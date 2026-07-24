@@ -1,9 +1,20 @@
 /**
- * Product knowledge module registry.
- * Add new product knowledge files under knowledge/products and re-export here.
+ * Public knowledge platform API.
+ *
+ * Application code should use `knowledgeService` (and assessment helpers that
+ * depend on it) instead of importing product files directly.
+ * To add a product: create knowledge/products/<id>.ts and register it in
+ * knowledge/products/index.ts.
  */
 
-export { rhvKnowledge } from "./products/rhv";
+export { knowledgeService, KnowledgeService } from "./services/knowledge-service";
+export type { KnowledgeProductSummary } from "./services/knowledge-service";
+
+export type {
+  ProductKnowledgeModule,
+  ProductModuleStatus,
+} from "./products";
+
 export type {
   AiContextNotes,
   CustomerAction,
@@ -12,12 +23,44 @@ export type {
   LifecycleStatus,
   MigrationRecommendation,
   MigrationStep,
+  ProductKnowledge,
   ProductOverview,
-  RhvKnowledge,
   SupportLimitations,
   SupportPolicy,
-} from "./products/rhv";
+} from "./types/product-knowledge";
 
-export { getProductKnowledge } from "./engine/product-knowledge";
-export { availableProducts } from "./engine/products";
-export type { ProductOption } from "./engine/products";
+export type {
+  AssessmentUrgency,
+  LifecycleAssessment,
+  MigrationReadiness,
+  MigrationReadinessLevel,
+  RecommendedAction,
+  RiskLevel,
+  SupportEligibility,
+  SupportEligibilityStatus,
+} from "./types/assessment";
+
+export type {
+  CustomerInventory,
+  InventoryCsvRow,
+  InventoryEnvironment,
+  InventoryItem,
+  InventoryProductId,
+} from "./types/inventory";
+
+export {
+  assessProduct,
+  assessProductKnowledge,
+} from "./engine/decision-engine";
+export type { AssessProductOptions } from "./engine/decision-engine";
+
+export { assessCustomerInventory } from "./engine/portfolio-assessment";
+export type {
+  InventoryItemAssessment,
+  PortfolioAssessmentResult,
+  PortfolioHealth,
+  PortfolioHealthLabel,
+} from "./engine/portfolio-assessment";
+
+export { mockCustomerInventory } from "./inventory/mock-portfolio";
+export { mapCsvRowsToInventory, parseInventoryCsv } from "./inventory/csv";
