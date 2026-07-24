@@ -2,92 +2,89 @@
 
 import { useState } from "react";
 
-import { ChatInterface } from "@/components/chat/ChatInterface";
+import { LifecycleAssistantChat } from "@/components/chat/LifecycleAssistantChat";
 import { ProductKnowledgeSections } from "@/components/chat/ProductKnowledgeSections";
+import { ChatSkeleton } from "@/components/common/LoadingSkeletons";
 import { PageHeader } from "@/components/common/PageHeader";
+import type { ConversationDocTopic } from "@/components/documentation/SmartDocumentationAssistant";
+import { LifecycleAssessmentCard } from "@/components/decision/LifecycleAssessmentCard";
+import { BusinessImpactDecisionAdvisor } from "@/components/decision/BusinessImpactDecisionAdvisor";
+import { EscalationContactAdvisor } from "@/components/escalation/EscalationContactAdvisor";
 import {
   Card,
-  CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Label } from "@/components/ui/label";
-import { Select } from "@/components/ui/select";
-import {
-  availableProducts,
-  getProductKnowledge,
-} from "@/knowledge";
+import { useDemoLoading } from "@/hooks/use-demo-loading";
+import { assessProduct, knowledgeService } from "@/knowledge";
 
 export function LifecycleCopilot() {
-  const [productId, setProductId] = useState(availableProducts[0]?.id ?? "rhv");
-  const knowledge = getProductKnowledge(productId);
-  const selectedProduct = availableProducts.find(
-    (product) => product.id === productId
-  );
+  const loading = useDemoLoading(450);
+  const products = knowledgeService.getCatalog();
+  const defaultProductId =
+    knowledgeService.getCopilotProducts()[0]?.id ?? products[0]?.id ?? "rhv";
+  const [productId, setProductId] = useState(defaultProductId);
+  const [conversationTopic, setConversationTopic] =
+    useState<ConversationDocTopic | null>(null);
+
+  const knowledge = knowledgeService.getProductKnowledge(productId);
+  const selectedProduct = products.find((product) => product.id === productId);
+  const assessment = assessProduct(productId);
+
+  function handleProductChange(nextProductId: string) {
+    setProductId(nextProductId);
+    setConversationTopic(null);
+  }
 
   return (
     <>
       <PageHeader
+        eyebrow="AI Assistant"
         title="Lifecycle Copilot"
-        description="Guided End-of-Life insights from the product knowledge layer, with sample chat prompts"
-      >
-        <div className="w-full space-y-2 sm:w-[280px]">
-          <Label htmlFor="product-selector">Product</Label>
-          <Select
-            id="product-selector"
-            value={productId}
-            onChange={(event) => setProductId(event.target.value)}
-            aria-label="Select product"
-          >
-            {availableProducts.map((product) => (
-              <option key={product.id} value={product.id}>
-                {product.label}
-              </option>
-            ))}
-          </Select>
-        </div>
-      </PageHeader>
+        description="Enterprise AI assistant grounded in product knowledge and Decision Engine assessments"
+      />
 
-      {knowledge ? (
+      {loading ? (
+        <ChatSkeleton />
+      ) : knowledge && assessment ? (
         <div className="space-y-8">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-base">
-                {knowledge.productOverview.name}
-              </CardTitle>
-              <CardDescription>
-                {selectedProduct?.description ??
-                  knowledge.productOverview.description}
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground">
-                {knowledge.productOverview.description}
-              </p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {knowledge.productOverview.versionsInScope.map((version) => (
-                  <span
-                    key={version}
-                    className="rounded-md border bg-muted/40 px-2.5 py-1 text-xs font-medium"
-                  >
-                    {version}
-                  </span>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
+          <LifecycleAssistantChat
+            productId={productId}
+            products={products}
+            onProductChange={handleProductChange}
+            productName={knowledge.productOverview.name}
+            productStatus={selectedProduct?.status}
+            onTopicChange={setConversationTopic}
+          />
 
-          <ProductKnowledgeSections knowledge={knowledge} />
+          <LifecycleAssessmentCard assessment={assessment} />
 
-          <ChatInterface
-            suggestions={knowledge.aiContextNotes.samplePrompts}
+          <BusinessImpactDecisionAdvisor
+            key={`decision-${productId}`}
+            productId={productId}
+            knowledge={knowledge}
+            assessment={assessment}
+          />
+
+          <EscalationContactAdvisor
+            key={`escalation-${productId}-${conversationTopic?.question ?? "default"}`}
+            productId={productId}
+            knowledge={knowledge}
+            assessment={assessment}
+            conversationTopic={conversationTopic}
+          />
+
+          <ProductKnowledgeSections
+            productId={productId}
+            knowledge={knowledge}
+            conversationTopic={conversationTopic}
           />
         </div>
       ) : (
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">No knowledge available</CardTitle>
+            <CardTitle>No knowledge available</CardTitle>
             <CardDescription>
               Select a supported product to view Lifecycle Copilot guidance.
             </CardDescription>

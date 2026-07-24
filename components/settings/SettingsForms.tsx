@@ -17,14 +17,14 @@ import { Textarea } from "@/components/ui/textarea";
 export function SettingsForms() {
   return (
     <div className="space-y-6">
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Organization profile</CardTitle>
+      <Card className="copilot-enter overflow-hidden">
+        <CardHeader className="border-b bg-muted/20">
+          <CardTitle>Organization profile</CardTitle>
           <CardDescription>
             Placeholder settings for your customer account
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-4 pt-5">
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="org-name">Organization name</Label>
@@ -51,14 +51,14 @@ export function SettingsForms() {
         </CardContent>
       </Card>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Notification preferences</CardTitle>
+      <Card className="copilot-enter overflow-hidden">
+        <CardHeader className="border-b bg-muted/20">
+          <CardTitle>Notification preferences</CardTitle>
           <CardDescription>
             Choose when Lifecycle Copilot should notify your team
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-4 pt-5">
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="email">Alert email</Label>
@@ -84,13 +84,16 @@ export function SettingsForms() {
               "Notify 90 days before support ends",
               "Notify on new AI recommendations",
             ].map((label) => (
-              <label key={label} className="flex items-center gap-3">
+              <label
+                key={label}
+                className="flex cursor-pointer items-center gap-3 rounded-lg border bg-muted/15 px-3 py-2.5 transition-colors hover:bg-muted/30"
+              >
                 <input
                   type="checkbox"
                   defaultChecked
-                  className="h-4 w-4 rounded border-input"
+                  className="h-4 w-4 rounded border-input accent-[var(--primary)]"
                 />
-                {label}
+                <span>{label}</span>
               </label>
             ))}
           </div>
@@ -100,14 +103,14 @@ export function SettingsForms() {
         </CardContent>
       </Card>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Display & defaults</CardTitle>
+      <Card className="copilot-enter overflow-hidden">
+        <CardHeader className="border-b bg-muted/20">
+          <CardTitle>Display & defaults</CardTitle>
           <CardDescription>
             Configure default views for Dashboard and Explorer
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-4 pt-5">
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="default-risk">Default risk filter</Label>

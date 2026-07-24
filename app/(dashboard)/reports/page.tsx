@@ -5,6 +5,7 @@ export default function ReportsPage() {
   return (
     <>
       <PageHeader
+        eyebrow="Analytics"
         title="Reports"
         description="Lifecycle analytics and exportable summaries using mock data"
       />

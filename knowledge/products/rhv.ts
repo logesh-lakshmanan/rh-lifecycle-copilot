@@ -3,97 +3,27 @@
  * Static structured content only — no UI or runtime integrations.
  */
 
-export interface KnowledgeDocument {
-  title: string;
-  description: string;
-  url: string;
-}
+import type { ProductKnowledge } from "@/knowledge/types/product-knowledge";
 
-export interface FaqItem {
-  question: string;
-  answer: string;
-}
+export type {
+  AiContextNotes,
+  CustomerAction,
+  FaqItem,
+  KnowledgeDocument,
+  LifecycleStatus,
+  MigrationRecommendation,
+  MigrationStep,
+  ProductOverview,
+  SupportLimitations,
+  SupportPolicy,
+} from "@/knowledge/types/product-knowledge";
 
-export interface MigrationStep {
-  order: number;
-  title: string;
-  description: string;
-}
+export type { ProductKnowledge };
 
-export interface CustomerAction {
-  priority: "high" | "medium" | "low";
-  title: string;
-  description: string;
-}
+/** @deprecated Prefer ProductKnowledge — retained for RHV-specific imports. */
+export type RhvKnowledge = ProductKnowledge;
 
-export interface ProductOverview {
-  name: string;
-  shortName: string;
-  versionsInScope: string[];
-  description: string;
-  primaryUseCases: string[];
-  successorPlatform: string;
-  migrationTool: string;
-}
-
-export interface LifecycleStatus {
-  currentPhase: string;
-  fullSupportEnded: string;
-  extendedLifeEnds: string;
-  statusSummary: string;
-  urgency: "critical" | "high" | "medium" | "low";
-  keyMilestones: Array<{
-    date: string;
-    label: string;
-    description: string;
-  }>;
-}
-
-export interface SupportPolicy {
-  summary: string;
-  included: string[];
-  subscriptionRequirement: string;
-  contactGuidance: string;
-}
-
-export interface SupportLimitations {
-  summary: string;
-  unsupported: string[];
-  limited: string[];
-  riskNotes: string[];
-}
-
-export interface MigrationRecommendation {
-  recommendedPlatform: string;
-  migrationTool: string;
-  rationale: string;
-  benefits: string[];
-  considerations: string[];
-}
-
-export interface AiContextNotes {
-  primaryIntent: string;
-  tone: string;
-  mustEmphasize: string[];
-  mustAvoid: string[];
-  escalationGuidance: string;
-  samplePrompts: string[];
-}
-
-export interface RhvKnowledge {
-  productOverview: ProductOverview;
-  lifecycleStatus: LifecycleStatus;
-  supportPolicy: SupportPolicy;
-  supportLimitations: SupportLimitations;
-  migrationRecommendation: MigrationRecommendation;
-  migrationSteps: MigrationStep[];
-  customerActions: CustomerAction[];
-  documentation: KnowledgeDocument[];
-  frequentlyAskedQuestions: FaqItem[];
-  aiContextNotes: AiContextNotes;
-}
-
-export const rhvKnowledge: RhvKnowledge = {
+export const rhvKnowledge: ProductKnowledge = {
   productOverview: {
     name: "Red Hat Virtualization",
     shortName: "RHV",

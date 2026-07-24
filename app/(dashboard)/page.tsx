@@ -1,16 +1,15 @@
-import { DashboardOverview } from "@/components/dashboard/DashboardOverview";
-import { KpiCards } from "@/components/dashboard/KpiCards";
+import { ExecutiveCommandCenter } from "@/components/dashboard/ExecutiveCommandCenter";
 import { PageHeader } from "@/components/common/PageHeader";
 
 export default function DashboardPage() {
   return (
     <>
       <PageHeader
-        title="Dashboard"
-        description="Portfolio overview for Red Hat Lifecycle Copilot"
+        eyebrow="Operations"
+        title="Lifecycle Command Center"
+        description="Executive view of portfolio health, risk, end-of-life pressure, and migration readiness"
       />
-      <KpiCards />
-      <DashboardOverview />
+      <ExecutiveCommandCenter />
     </>
   );
 }

@@ -1,5 +1,6 @@
 import {
   Bot,
+  BriefcaseBusiness,
   FileBarChart,
   LayoutDashboard,
   Map,
@@ -16,6 +17,11 @@ export interface NavItem {
 export const mainNavItems: NavItem[] = [
   { title: "Dashboard", href: "/", icon: LayoutDashboard },
   { title: "Lifecycle Explorer", href: "/lifecycle-explorer", icon: Map },
+  {
+    title: "Portfolio Assessment",
+    href: "/portfolio-assessment",
+    icon: BriefcaseBusiness,
+  },
   { title: "AI Assistant", href: "/ai-assistant", icon: Bot },
   { title: "Reports", href: "/reports", icon: FileBarChart },
   { title: "Settings", href: "/settings", icon: Settings },

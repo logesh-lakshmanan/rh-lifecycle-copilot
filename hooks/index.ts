@@ -1,5 +1,5 @@
 /**
- * Custom React hooks placeholders.
+ * Custom React hooks.
  */
 
-export {};
+export { useDemoLoading } from "./use-demo-loading";
